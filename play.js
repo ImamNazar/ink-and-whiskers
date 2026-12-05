@@ -244,16 +244,10 @@
       a.click();
     });
 
-    /* a tiny starter pour so the canvas never feels empty */
-    if (!reduceMotion) {
-      setTimeout(() => {
-        if (drops.length) return;
-        addDrop(CX - 60, CY - 40, 70);
-        addDrop(CX + 50, CY + 30, 60);
-        addDrop(CX, CY, 46);
-        redraw();
-      }, 1200);
-    }
+    /* A ready-to-use sample, including for reduced motion. */
+    addDrop(CX - 85, CY - 75, 90);
+    addDrop(CX + 75, CY + 45, 80);
+    addDrop(CX, CY, 65);
     redraw();
   }
 

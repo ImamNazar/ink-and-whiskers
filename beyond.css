@@ -227,3 +227,20 @@ body::before{opacity:.12}
 .exhibition-track{position:relative}
 .desk-art{min-width:0}
 @media(max-width:720px){.pour-studio,.mood-studio,.jar-studio{grid-template-columns:minmax(0,1fr)}}
+
+/* Visual review refinements: keep the work above the fold and the first
+   category accessible in the native mobile filter scroller. */
+.page-hero--gallery{padding-bottom:clamp(30px,4vw,65px)}
+.gallery--page .filters--page{margin-bottom:clamp(28px,4vw,65px)}
+.pour-hint{position:static;transform:none;white-space:normal;width:auto;text-align:center;margin:8px auto 0;font-size:clamp(14px,1.5vw,20px);line-height:1.3}
+.pour-hint.is-hidden{visibility:hidden}
+@media(max-width:720px){
+ .filters--page{justify-content:flex-start}
+ .hero-text h1.display{font-size:clamp(57px,19vw,116px);margin:18px 0 20px}
+ .hero .eyebrow{margin-bottom:10px}
+ .hero-blurb{margin-bottom:12px}
+ .hero-byline{margin-bottom:18px}
+ .hero-grid{gap:28px}
+ .hero{padding-top:102px}
+ .hero-index span:last-child{display:none}
+}

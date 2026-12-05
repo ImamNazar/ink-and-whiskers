@@ -137,3 +137,10 @@ test('studio pour can be operated using keyboard', async ({page}) => {
   await page.keyboard.press('Space');
   expect(await canvas.evaluate(el=>el.toDataURL())).not.toBe(initial);
 });
+
+test('first gallery filter is visible on narrow screens',async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('/gallery.html');
+  const first=page.locator('.filter').first();
+  expect(await first.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1;})).toBe(true);
+});
