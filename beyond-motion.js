@@ -27,3 +27,34 @@ function init(){
 }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+(() => {
+ const scene=document.querySelector('.exhibition-scene');
+ if(!scene)return;
+ const track=scene.querySelector('.exhibition-track');
+ const stage=scene.querySelector('.exhibition-stage');
+ const mode=matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+ let raf=0;
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ function draw(){
+  raf=0;
+  const pinned=mode.matches;
+  scene.classList.toggle('is-pinned',pinned);
+  const distance=Math.max(0,track.scrollWidth-track.clientWidth);
+  const p=pinned?clamp(-scene.getBoundingClientRect().top/Math.max(1,scene.offsetHeight-stage.offsetHeight)):clamp(track.scrollLeft/Math.max(1,distance));
+  scene.style.setProperty('--scene-progress',p);
+  scene.style.setProperty('--scene-x',pinned?(-distance*p)+'px':'0px');
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(draw);}
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule,{passive:true});
+ track.addEventListener('scroll',schedule,{passive:true});
+ mode.addEventListener('change',schedule);
+ track.addEventListener('focusin',e=>{
+  if(!mode.matches)return;
+  const panel=e.target.closest('.exhibition-panel');
+  if(!panel)return;
+  const p=clamp(panel.offsetLeft/Math.max(1,track.scrollWidth-track.clientWidth));
+  scrollTo({top:scrollY+scene.getBoundingClientRect().top+p*(scene.offsetHeight-stage.offsetHeight),behavior:'instant'});
+ });
+ schedule();
+})();
