@@ -144,3 +144,38 @@ test('first gallery filter is visible on narrow screens',async({page})=>{
   const first=page.locator('.filter').first();
   expect(await first.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1;})).toBe(true);
 });
+
+for(const width of [390,1280]){
+  test('real independent scroll depth at '+width,async({page})=>{
+    await page.setViewportSize({width,height:844});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto('/index.html');
+    await page.evaluate(()=>document.fonts.ready);
+    const offset=async(selector)=>page.locator(selector).first().evaluate(el=>parseFloat(getComputedStyle(el).getPropertyValue('--lg-y'))||0);
+    await expect.poll(()=>offset('.hero-orbit')).not.toBe(0);
+    const a=await offset('.hero-orbit'),b=await offset('.frame-kitten');
+    await page.evaluate(()=>scrollTo({top:170,behavior:'instant'}));
+    await expect.poll(async()=>Math.abs(await offset('.hero-orbit')-a)).toBeGreaterThan(10);
+    await expect.poll(async()=>Math.abs(await offset('.frame-kitten')-b)).toBeGreaterThan(8);
+    const c=await offset('.hero-orbit'),d=await offset('.frame-kitten');
+    expect((c-a)*(d-b)).toBeLessThan(0);
+    await page.locator('.trail-plate').first().scrollIntoViewIfNeeded();
+    const plate=page.locator('.trail-plate').first();
+    await page.evaluate(()=>scrollBy({top:30,behavior:'instant'}));
+    await expect.poll(()=>plate.evaluate(el=>el.style.getPropertyValue('--lg-y'))).not.toBe('');
+    await page.waitForTimeout(150);
+    const before=await offset('.trail-plate');
+    await page.evaluate(()=>scrollBy({top:100,behavior:'instant'}));
+    await expect.poll(async()=>Math.abs(await offset('.trail-plate')-before)).toBeGreaterThan(6);
+  });
+}
+test('all pages have independent depth and honour reduced motion',async({page})=>{
+  for(const name of ['index','gallery','artist','play']){
+    await page.goto('/'+name+'.html');
+    await expect(page.locator('.living-scene').first()).toBeVisible();
+    expect(await page.locator('.room-paper-leaves').count()).toBeGreaterThan(1);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect.poll(()=>page.locator('[data-depth]').first().evaluate(el=>getComputedStyle(el).translate)).toBe('none');
+    await page.emulateMedia({reducedMotion:'no-preference'});
+  }
+});

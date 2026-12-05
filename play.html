@@ -15,8 +15,10 @@
   <link rel="stylesheet" href="experience.css" />
   <link rel="stylesheet" href="beyond.css" />
   <script src="beyond-motion.js" defer></script>
+  <link rel="stylesheet" href="living/gallery.css" />
+  <script src="living/gallery.js" defer></script>
 </head>
-<body data-page="play">
+<body class="living-gallery" data-page="play">
 
   <div class="ink-wipe ink-wipe--in" id="inkWipe" aria-hidden="true"></div>
 
@@ -30,13 +32,15 @@
     </svg>
   </div>
 
+  <div class="living-atmosphere" aria-hidden="true"><div class="atmosphere-wash" data-depth=".18"></div><div class="atmosphere-botany" data-depth="-.10"></div><div class="atmosphere-grain"></div></div>
+  <div class="living-progress" aria-hidden="true"><span></span></div>
   <nav class="nav" aria-label="Main navigation">
     <a href="index.html" class="nav-mark" aria-label="ink and whiskers — home">
       <svg viewBox="0 0 40 44" aria-hidden="true">
         <polygon points="20,2 38,12 38,32 20,42 2,32 2,12" fill="none" stroke="currentColor" stroke-width="2"/>
         <text x="20" y="27" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="currentColor">i</text>
       </svg>
-      <span>ink &amp; whiskers</span>
+      <span>ink <i>&amp;</i> whiskers</span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="primaryNav">
@@ -49,7 +53,8 @@
   </nav>
 
   <!-- PAGE HERO -->
-  <header class="page-hero page-hero--play">
+  <header class="page-hero page-hero--play living-cover living-scene" data-scene="rose">
+    <div class="cover-collage" aria-hidden="true"><img data-depth=".22" src="images/hex-pour-ember.jpg" width="640" height="853" alt=""><img data-depth="-.16" src="images/painted-hands.jpg" width="640" height="1136" alt=""><span class="cover-star" data-depth=".30">✧</span></div><div class="cover-copy" data-depth="-.045">
     <p class="kicker">— the play studio</p>
     <h1 class="display page-title">get your hands<br/><em>messy.</em></h1>
     <p class="lede page-lede">
@@ -62,11 +67,12 @@
       <a href="#jar">03 the prompt jar</a>
       <a href="#quiz">04 which painting are you?</a>
     </nav>
+    </div>
   </header>
 
   <!-- 01 · POUR A HEXAGON -->
-  <section class="play-block reveal" id="pour">
-    <div class="play-head">
+  <section class="play-block reveal living-scene" data-scene="cream" id="pour">
+    <div class="play-head" data-depth="-.035">
       <p class="kicker">— activity 01</p>
       <h2 class="display">pour your own <em>hexagon</em></h2>
       <p class="lede">
@@ -107,8 +113,8 @@
   </section>
 
   <!-- 02 · COLOUR OF YOUR DAY -->
-  <section class="play-block reveal" id="colour">
-    <div class="play-head">
+  <section class="play-block reveal living-scene" data-scene="rose" id="colour">
+    <div class="play-head" data-depth="-.035">
       <p class="kicker">— activity 02</p>
       <h2 class="display">the colour of <em>your day</em></h2>
       <p class="lede">
@@ -127,8 +133,8 @@
   </section>
 
   <!-- 03 · PROMPT JAR -->
-  <section class="play-block reveal" id="jar">
-    <div class="play-head">
+  <section class="play-block reveal living-scene" data-scene="garden" id="jar">
+    <div class="play-head" data-depth="-.035">
       <p class="kicker">— activity 03</p>
       <h2 class="display">the <em>prompt jar</em></h2>
       <p class="lede">
@@ -159,8 +165,8 @@
   </section>
 
   <!-- 04 · WHICH PAINTING ARE YOU -->
-  <section class="play-block reveal" id="quiz">
-    <div class="play-head">
+  <section class="play-block reveal living-scene" data-scene="cream" id="quiz">
+    <div class="play-head" data-depth="-.035">
       <p class="kicker">— activity 04</p>
       <h2 class="display">which <em>painting</em> are you?</h2>
       <p class="lede">
@@ -173,7 +179,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="hello reveal" id="hello">
+  <section class="hello reveal living-scene" data-scene="night" id="hello">
     <p class="kicker">— say hi</p>
     <h2 class="display">made something in here<br/>you're <em>proud</em> of?</h2>
     <p class="lede">

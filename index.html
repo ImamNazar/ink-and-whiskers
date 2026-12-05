@@ -15,8 +15,10 @@
   <link rel="stylesheet" href="experience.css" />
   <link rel="stylesheet" href="beyond.css" />
   <script src="beyond-motion.js" defer></script>
+  <link rel="stylesheet" href="living/gallery.css" />
+  <script src="living/gallery.js" defer></script>
 </head>
-<body data-page="home">
+<body class="living-gallery" data-page="home">
 
   <!-- INK DROP ENTRY -->
   <div class="ink-curtain" id="inkCurtain">
@@ -52,13 +54,15 @@
   </div>
 
   <!-- NAV -->
+  <div class="living-atmosphere" aria-hidden="true"><div class="atmosphere-wash" data-depth=".18"></div><div class="atmosphere-botany" data-depth="-.10"></div><div class="atmosphere-grain"></div></div>
+  <div class="living-progress" aria-hidden="true"><span></span></div>
   <nav class="nav" aria-label="Main navigation">
     <a href="index.html" class="nav-mark" aria-label="ink and whiskers — home">
       <svg viewBox="0 0 40 44" aria-hidden="true">
         <polygon points="20,2 38,12 38,32 20,42 2,32 2,12" fill="none" stroke="currentColor" stroke-width="2"/>
         <text x="20" y="27" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="currentColor">i</text>
       </svg>
-      <span>ink &amp; whiskers</span>
+      <span>ink <i>&amp;</i> whiskers</span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="primaryNav">
@@ -70,76 +74,49 @@
     </ul>
   </nav>
 
-  <!-- HERO -->
-  <header class="hero" id="top">
-    <div class="hero-marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>acrylic pours</span><span>•</span>
-        <span>stained-glass florals</span><span>•</span>
-        <span>quiet portraits</span><span>•</span>
-        <span>hexagons</span><span>•</span>
-        <span>colour as feeling</span><span>•</span>
-        <span>acrylic pours</span><span>•</span>
-        <span>stained-glass florals</span><span>•</span>
-        <span>quiet portraits</span><span>•</span>
-        <span>hexagons</span><span>•</span>
-        <span>colour as feeling</span><span>•</span>
-      </div>
-    </div>
-
-    <div class="hero-grid">
-      <div class="hero-text">
-        <span class="eyebrow"><span class="dot"></span> a small personal gallery</span>
-        <h1 class="display">
-          <span class="line line-1">ink<span class="amp">&amp;</span></span>
-          <span class="line line-2">whiskers</span>
-        </h1>
-        <p class="hero-blurb">
-          paintings, pours, and the occasional cat — kept here so the
-          colours don't get lost in the scroll.
-        </p>
-        <p class="hero-byline">
-          <span class="hand">by thabu jacob</span>
-          <span class="bullet">·</span>
-          <a href="https://www.instagram.com/ink_n_whiskers/" target="_blank" rel="noopener" class="ig-inline">@ink_n_whiskers</a>
-        </p>
-
-        <div class="hero-ctas">
-          <a href="gallery.html" class="btn btn--primary">wander the gallery</a>
-          <a href="play.html" class="btn btn--ghost">or come play with paint</a>
-        </div>
-      </div>
-
-      <figure class="hero-art">
-        <div class="hex-frame">
-          <img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="A glass-paint piece of a blue peacock and a phoenix surrounded by pink roses, sunflowers and emerald leaves." />
-        </div>
-
-        <!-- floating secondary portrait -->
-        <div class="hero-portrait">
-          <div class="hex-frame hex-frame--small">
-            <img src="images/thabu-golden.jpg" width="1050" height="1400" alt="Thabu Jacob in golden afternoon light, looking up into the sun." />
-            <div class="paint-blend paint-blend--gold" aria-hidden="true"></div>
-          </div>
-          <span class="hand portrait-tag">— the painter</span>
-        </div>
-
-        <figcaption>
-          <span class="hand">the flowers are pretty —</span>
-          <span class="hand">but the birds stole the spotlight</span>
-        </figcaption>
-
-        <span class="float-hex hex-a" aria-hidden="true"></span>
-        <span class="float-hex hex-b" aria-hidden="true"></span>
-        <span class="float-blob" aria-hidden="true"></span>
+  <!-- A new opening: the artist's little world, in layers. -->
+  <header class="living-hero living-scene" id="top" data-scene="garden">
+    <div class="hero-orbit" aria-hidden="true" data-depth=".25"></div>
+    <div class="hero-bloom hero-bloom-a" aria-hidden="true" data-depth="-.27">✳</div>
+    <div class="hero-bloom hero-bloom-b" aria-hidden="true" data-depth=".36">✿</div>
+    <div class="living-hero-stage">
+      <div class="hero-note" data-depth="-.09"><span>01 / 04</span><span>the little world of<br>Thabu Jacob</span></div>
+      <figure class="living-frame frame-birds" data-depth=".21">
+        <img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="Thabu’s vivid glass painting of a peacock and phoenix among flowers">
+        <figcaption>01 — in full bloom</figcaption>
       </figure>
+      <figure class="living-frame frame-kitten" data-depth="-.17">
+        <img src="images/kitten-daisies.jpg" width="640" height="853" alt="A ginger kitten looking at the sky among daisies">
+        <figcaption>02 — little joys</figcaption>
+      </figure>
+      <div class="living-hero-copy" data-depth="-.055">
+        <p class="living-label"><span></span> A LITTLE WORLD IN COLOUR <span></span></p>
+        <h1><span>ink <i>&amp;</i></span><span class="hero-word">whiskers<span class="hero-period">.</span></span></h1>
+        <p>Paintings, pours &amp; the occasional cat.<br> A little corner of the world, painted by Thabu.</p>
+        <a href="gallery.html" class="living-button">Wander inside <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="living-frame frame-pour" data-depth=".31">
+        <img src="images/hex-pour-ember.jpg" width="640" height="853" alt="Swirling red and gold acrylic on a hexagonal canvas">
+        <figcaption>03 — a happy accident</figcaption>
+      </figure>
+      <a class="living-portrait" href="artist.html" data-depth="-.23">
+        <img src="images/thabu-golden.jpg" width="1050" height="1400" alt="Thabu Jacob in golden afternoon light">
+        <span>hello, I'm Thabu ♡</span>
+      </a>
     </div>
-    <div class="hero-index"><span>Thabu Jacob · Australia</span><a href="#selectedWorks">Scroll to explore ↓</a><span>01 — 04</span></div>
+    <div class="living-hero-bottom"><span>Australia · a personal gallery</span><a href="#selectedWorks">Follow the colour <span aria-hidden="true">↓</span></a><span>made with a little chaos</span></div>
   </header>
 
-<section class="exhibition-scene" id="selectedWorks" aria-label="Selected works">
+  <section class="living-letter living-scene" data-scene="rose" aria-label="A note from the gallery">
+    <div class="letter-orbit" data-depth="-.24" aria-hidden="true"></div>
+    <div class="letter-img" data-depth=".17"><img src="images/painters-hand.jpg" width="640" height="1136" alt="A hand covered in colourful paint"></div>
+    <div class="letter-copy" data-depth="-.04"><p class="living-label">A NOTE IN THE MARGIN · 01</p><h2>Little things.<br><em>Big feelings.</em></h2><p>Some days are a little messy. Some days are made of colour. This is where the paintings, the memories and the little joys live.</p><a class="living-text-link" href="artist.html">Meet the hands behind the paint ↗</a></div>
+    <div class="letter-daisy" data-depth=".28" aria-hidden="true">✿</div>
+  </section>
+
+<section class="exhibition-scene living-scene" data-scene="night" id="selectedWorks" aria-label="Selected works">
   <div class="exhibition-stage">
-    <div class="exhibition-label"><span>Selected works</span><span>01 — 03</span></div>
+    <div class="exhibition-label"><span>02 / A LITTLE EXHIBITION</span><span>01 — 03</span></div>
     <div class="exhibition-track">
       <figure class="exhibition-panel"><img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="Peacock and phoenix surrounded by flowers" loading="lazy"><figcaption><span>01 / Glass paint</span><h2>The birds stole<br>the spotlight.</h2><p>A peacock, a phoenix and a garden of colour.</p><a href="gallery.html#p1">Explore artwork ↗</a></figcaption></figure>
       <figure class="exhibition-panel"><img src="images/kitten-daisies.jpg" width="640" height="853" alt="Ginger and white kitten among daisies" loading="lazy"><figcaption><span>02 / Acrylic</span><h2>Sun on<br>his face.</h2><p>A small moment of warmth, caught in acrylic.</p><a href="gallery.html#p8">Explore artwork ↗</a></figcaption></figure>
@@ -150,8 +127,24 @@
   </div>
 </section>
 
+  <section class="living-trail living-scene" data-scene="cream" aria-labelledby="trailTitle">
+    <div class="trail-intro"><p class="living-label">03 / THE THINGS THAT STAY</p><h2 id="trailTitle">A few of my<br><em>favourite things.</em></h2><p>Follow the little trail of colour, curiosity and cat-shaped joy.</p></div>
+    <article class="trail-chapter">
+      <div class="trail-plate" data-depth=".20"><img src="images/banksia-bloom.jpg" width="640" height="640" alt="Vivid native flowers in reds, greens and gold"><span aria-hidden="true">✿</span></div>
+      <div class="trail-copy" data-depth="-.06"><p class="living-label">01 / FLOWERS</p><h3>Things that <em>grow.</em></h3><p>Native blooms, bright leaves, and all the colours that make a garden feel like home.</p><a href="gallery.html#p9">Discover the natives ↗</a></div>
+    </article>
+    <article class="trail-chapter trail-reverse">
+      <div class="trail-plate" data-depth=".19"><img src="images/cat-daisies.jpg" width="1200" height="1600" alt="A ginger and white cat among daisies"><span aria-hidden="true">♡</span></div>
+      <div class="trail-copy" data-depth="-.08"><p class="living-label">02 / WHISKERS</p><h3>Small <em>souls.</em></h3><p>The soft strokes, the quiet company, and the very important job of being a cat.</p><a href="gallery.html#p2">Find the whiskers ↗</a></div>
+    </article>
+    <article class="trail-chapter">
+      <div class="trail-plate" data-depth=".22"><img src="images/hex-pour-rainbow.jpg" width="1200" height="1600" alt="A colourful acrylic pour with swirling red, yellow and teal paint"><span aria-hidden="true">✧</span></div>
+      <div class="trail-copy" data-depth="-.06"><p class="living-label">03 / COLOUR</p><h3>Happy <em>accidents.</em></h3><p>A little paint, a little patience, and no idea what the colours will do next.</p><a href="play.html#pour">Come make a little mess ↗</a></div>
+    </article>
+  </section>
+
   <!-- FRESH OFF THE EASEL -->
-  <section class="easel reveal" aria-label="Newest paintings">
+  <section class="easel reveal living-scene" data-scene="cream" aria-label="Newest paintings">
     <div class="easel-head">
       <p class="kicker">— fresh off the easel</p>
       <h2 class="display">the newest colours</h2>
@@ -200,7 +193,7 @@
   </section>
 
   <!-- MANIFESTO -->
-  <section class="manifesto reveal">
+  <section class="manifesto reveal living-scene" data-scene="rose">
     <p class="kicker">— a note from the painter</p>
     <h2 class="display manifesto-text">
       art is how i <em>feel things</em> out loud.
@@ -211,7 +204,7 @@
   </section>
 
   <!-- THREE DOORS -->
-  <section class="doors reveal" aria-label="Explore the site">
+  <section class="doors reveal living-scene" data-scene="garden" aria-label="Explore the site">
     <div class="section-head">
       <p class="kicker">— three little doors</p>
       <h2 class="display">where would you like to wander?</h2>
@@ -219,7 +212,7 @@
 
     <div class="doors-grid">
       <a class="door" href="gallery.html">
-        <div class="door-hex">
+        <div class="door-hex" data-depth=".045">
           <img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="" loading="lazy"/>
           <div class="paint-blend paint-blend--teal" aria-hidden="true"></div>
         </div>
@@ -229,7 +222,7 @@
       </a>
 
       <a class="door" href="artist.html">
-        <div class="door-hex">
+        <div class="door-hex" data-depth=".045">
           <img src="images/thabu-portrait.jpg" width="1050" height="1400" alt="" loading="lazy"/>
           <div class="paint-blend paint-blend--rose" aria-hidden="true"></div>
         </div>
@@ -251,8 +244,8 @@
   </section>
 
   <!-- PROCESS TEASE -->
-  <section class="process reveal">
-    <figure class="process-img">
+  <section class="process reveal living-scene" data-scene="cream">
+    <figure class="process-img" data-depth=".055">
       <img src="images/painters-hand.jpg" width="640" height="1136" alt="A hand covered in blue, green and red paint, held up to a window with grass outside." loading="lazy"/>
       <span class="process-tag hand">and then she started painting again.</span>
     </figure>
@@ -275,7 +268,7 @@
   </section>
 
   <!-- THE LIVING SKETCHBOOK: INTERACTIVE ARTIST'S DESK -->
-  <section class="desk-section" id="artistsDesk" aria-labelledby="deskTitle">
+  <section class="desk-section living-scene" data-scene="rose" id="artistsDesk" aria-labelledby="deskTitle">
     <div class="desk-panel">
       <div class="desk-copy">
         <p class="kicker">— a corner of the studio</p>
@@ -296,7 +289,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="hello reveal" id="hello">
+  <section class="hello reveal living-scene" data-scene="night" id="hello">
     <p class="kicker">— say hi</p>
     <h2 class="display">if a piece <em>spoke</em> to you,<br/>i'd love to know.</h2>
     <p class="lede">
