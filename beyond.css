@@ -40,3 +40,18 @@ body{background:var(--ex-paper);color:var(--ex-ink);cursor:auto}
 .exhibition-layer{translate:0 var(--exhibition-y,0px)}
 @media(max-width:720px){.hero{padding:110px 22px 60px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:35px}.hero .display{font-size:clamp(64px,17vw,116px)}.hero-art>.hex-frame{height:auto;aspect-ratio:4/5}.hero-portrait{right:0}.art-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 12px}.art-grid .art:nth-child(n){grid-column:1/span 5;margin-top:0}.art-grid .art:nth-child(even){grid-column:2/span 5}.page-hero{padding-top:115px}.painter-grid{grid-template-columns:1fr}.nav-links{background:var(--ex-paper)}.hero-text,.play-head{translate:none}}
 @media(prefers-reduced-motion:reduce){.exhibition-layer{translate:none!important}}
+
+.exhibition-scene{background:#20231f;color:#eae4d8;position:relative}
+.exhibition-stage{padding:clamp(24px,5vw,72px);overflow:hidden}
+.exhibition-label{display:flex;justify-content:space-between;border-bottom:1px solid #eae4d866;padding-bottom:16px;font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.18em}
+.exhibition-track{display:flex;gap:4vw;overflow-x:auto;scroll-snap-type:x mandatory}
+.exhibition-panel{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:5vw;margin:0;padding:32px 0;scroll-snap-align:start}
+.exhibition-panel img{width:100%;height:clamp(280px,57vh,660px);object-fit:contain;background:#151a16}
+.exhibition-panel figcaption{position:static;text-align:left}
+.exhibition-panel figcaption span{font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.exhibition-panel h2{font:400 clamp(42px,6vw,100px)/.95 Newsreader,Georgia,serif;letter-spacing:-.05em;margin:24px 0}
+.exhibition-panel a{color:inherit;text-decoration:underline;text-underline-offset:6px}
+.exhibition-meter{height:1px;background:#eae4d844;margin-top:20px}
+.exhibition-meter span{display:block;width:100%;height:2px;background:#eae4d8;transform-origin:left;transform:scaleX(var(--scene-progress,0))}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){.exhibition-scene.is-pinned{height:300vh}.is-pinned .exhibition-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}.is-pinned .exhibition-track{overflow:visible;scroll-snap-type:none;transform:translate3d(var(--scene-x,0px),0,0)}}
+@media(max-width:899px){.exhibition-panel{grid-template-columns:1fr;gap:22px;flex-basis:90%}.exhibition-panel img{height:48svh}.exhibition-panel h2{font-size:clamp(36px,9vw,64px)}}
