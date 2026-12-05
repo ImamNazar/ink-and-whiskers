@@ -172,6 +172,25 @@
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
 
+    // Keyboard equivalent: arrows position the brush, Space applies the tool.
+    let brush = {x:CX,y:CY};
+    canvas.addEventListener('keydown', e => {
+      const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+      if (directions[e.key]) {
+        e.preventDefault();
+        const [dx,dy]=directions[e.key], old={...brush};
+        brush.x=Math.max(W*.18,Math.min(W*.82,brush.x+dx*45));
+        brush.y=Math.max(H*.18,Math.min(H*.82,brush.y+dy*45));
+        if(tool==='comb'){tine(old.x,old.y,dx*45,dy*45);hideHint();redraw();}
+        return;
+      }
+      if(e.key===' '||e.key==='Enter'){
+        e.preventDefault();hideHint();
+        if(tool==='drop')addDrop(brush.x,brush.y,60);else tine(brush.x,brush.y,40,20);
+        redraw();
+      }
+    });
+
     /* palette buttons */
     const palWrap = document.getElementById('pourPalettes');
     PALETTES.forEach((p, i) => {
@@ -449,3 +468,4 @@
     renderQ();
   }
 })();
+
