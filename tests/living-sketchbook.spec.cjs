@@ -179,3 +179,14 @@ test('all pages have independent depth and honour reduced motion',async({page})=
     await page.emulateMedia({reducedMotion:'no-preference'});
   }
 });
+
+test('gallery hero foreground is legible and cat shortcut works',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/gallery.html');
+  expect(await page.locator('.living-cover .page-title').evaluate(el=>getComputedStyle(el).color)).toBe('rgb(251, 244, 230)');
+  await page.goto('/index.html');
+  const cat=page.locator('.hero-cat');
+  await expect(cat).toBeVisible();
+  await cat.click();
+  await expect(page).toHaveURL(/#artistsDesk$/);
+});
