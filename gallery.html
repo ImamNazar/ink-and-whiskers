@@ -13,6 +13,8 @@
 
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="experience.css" />
+  <link rel="stylesheet" href="beyond.css" />
+  <script src="beyond-motion.js" defer></script>
 </head>
 <body data-page="gallery">
 
@@ -28,7 +30,7 @@
     </svg>
   </div>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <a href="index.html" class="nav-mark" aria-label="ink and whiskers — home">
       <svg viewBox="0 0 40 44" aria-hidden="true">
         <polygon points="20,2 38,12 38,32 20,42 2,32 2,12" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -47,7 +49,7 @@
   </nav>
 
   <!-- PAGE HERO -->
-  <header class="page-hero">
+  <header class="page-hero page-hero--gallery">
     <p class="kicker">— the gallery</p>
     <h1 class="display page-title">small things,<br/><em>big colour.</em></h1>
     <p class="lede page-lede">
@@ -72,7 +74,7 @@
 
       <figure class="art art--tall art--feature" data-cat="glass floral" data-id="1" id="p1">
         <div class="art-wrap">
-          <img src="images/stained-glass-birds.jpg" alt="Stained-glass painting of a peacock and phoenix among roses and sunflowers" loading="lazy"/>
+          <img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="Stained-glass painting of a peacock and phoenix among roses and sunflowers" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">01</span>
@@ -83,7 +85,7 @@
 
       <figure class="art" data-cat="cat" data-id="2" id="p2">
         <div class="art-wrap">
-          <img src="images/cat-daisies.jpg" alt="Painting of a ginger and white cat in a field of daisies" loading="lazy"/>
+          <img src="images/cat-daisies.jpg" width="1200" height="1600" alt="Painting of a ginger and white cat in a field of daisies" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">02</span>
@@ -94,7 +96,7 @@
 
       <figure class="art art--hex" data-cat="pour" data-id="3" id="p3">
         <div class="art-wrap art-wrap--hex">
-          <img src="images/hex-pour-cosmic.jpg" alt="Hexagonal acrylic pour with deep blues, swirling reds and gold cells" loading="lazy"/>
+          <img src="images/hex-pour-cosmic.jpg" width="1200" height="1600" alt="Hexagonal acrylic pour with deep blues, swirling reds and gold cells" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">03</span>
@@ -105,7 +107,7 @@
 
       <figure class="art art--tall" data-cat="floral" data-id="4" id="p4">
         <div class="art-wrap">
-          <img src="images/waratah.jpg" alt="Bold acrylic painting of a red waratah and banksia flowers on a deep magenta background" loading="lazy"/>
+          <img src="images/waratah.jpg" width="1600" height="1600" alt="Bold acrylic painting of a red waratah and banksia flowers on a deep magenta background" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">04</span>
@@ -116,7 +118,7 @@
 
       <figure class="art art--wide" data-cat="pour" data-id="5" id="p5">
         <div class="art-wrap">
-          <img src="images/ocean-pour.jpg" alt="Acrylic pour painting in stormy blues, whites and silvers" loading="lazy"/>
+          <img src="images/ocean-pour.jpg" width="1440" height="1080" alt="Acrylic pour painting in stormy blues, whites and silvers" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">05</span>
@@ -127,7 +129,7 @@
 
       <figure class="art art--hex" data-cat="pour" data-id="6" id="p6">
         <div class="art-wrap art-wrap--hex">
-          <img src="images/hex-pour-teal.jpg" alt="Hexagonal acrylic pour in teal, turquoise and red cells" loading="lazy"/>
+          <img src="images/hex-pour-teal.jpg" width="1200" height="1600" alt="Hexagonal acrylic pour in teal, turquoise and red cells" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">06</span>
@@ -138,7 +140,7 @@
 
       <figure class="art art--hex" data-cat="pour" data-id="7" id="p7">
         <div class="art-wrap art-wrap--hex">
-          <img src="images/hex-pour-rainbow.jpg" alt="Hexagonal acrylic pour with red, orange, yellow and teal cells" loading="lazy"/>
+          <img src="images/hex-pour-rainbow.jpg" width="1200" height="1600" alt="Hexagonal acrylic pour with red, orange, yellow and teal cells" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">07</span>
@@ -149,7 +151,7 @@
 
       <figure class="art art--tall is-new" data-cat="cat" data-id="8" id="p8">
         <div class="art-wrap">
-          <img src="images/kitten-daisies.jpg" alt="Painting of a ginger and white kitten looking up at a blue summer sky, surrounded by white daisies" loading="lazy"/>
+          <img src="images/kitten-daisies.jpg" width="640" height="853" alt="Painting of a ginger and white kitten looking up at a blue summer sky, surrounded by white daisies" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">08</span>
@@ -160,7 +162,7 @@
 
       <figure class="art is-new" data-cat="floral" data-id="9" id="p9">
         <div class="art-wrap">
-          <img src="images/banksia-bloom.jpg" alt="Bold acrylic painting of banksia and native blooms in red, green and gold on a magenta background" loading="lazy"/>
+          <img src="images/banksia-bloom.jpg" width="640" height="640" alt="Bold acrylic painting of banksia and native blooms in red, green and gold on a magenta background" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">09</span>
@@ -171,7 +173,7 @@
 
       <figure class="art art--wide is-new" data-cat="pour" data-id="10" id="p10">
         <div class="art-wrap">
-          <img src="images/storm-pour.jpg" alt="A large square acrylic pour canvas in stormy blues, silvers and whites" loading="lazy"/>
+          <img src="images/storm-pour.jpg" width="1080" height="810" alt="A large square acrylic pour canvas in stormy blues, silvers and whites" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">10</span>
@@ -182,7 +184,7 @@
 
       <figure class="art art--hex is-new" data-cat="pour" data-id="11" id="p11">
         <div class="art-wrap art-wrap--hex">
-          <img src="images/hex-pour-ember.jpg" alt="Hexagonal acrylic pour — embers of red, gold and white swirling through deep blue" loading="lazy"/>
+          <img src="images/hex-pour-ember.jpg" width="640" height="853" alt="Hexagonal acrylic pour — embers of red, gold and white swirling through deep blue" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">11</span>
@@ -193,7 +195,7 @@
 
       <figure class="art art--hex is-new" data-cat="pour" data-id="12" id="p12">
         <div class="art-wrap art-wrap--hex">
-          <img src="images/hex-pour-garden.jpg" alt="Hexagonal acrylic pour with cells of yellow, teal, olive and red, like a garden from above" loading="lazy"/>
+          <img src="images/hex-pour-garden.jpg" width="640" height="853" alt="Hexagonal acrylic pour with cells of yellow, teal, olive and red, like a garden from above" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">12</span>
@@ -204,7 +206,7 @@
 
       <figure class="art is-new" data-cat="pour" data-id="13" id="p13">
         <div class="art-wrap">
-          <img src="images/hex-windowsill.jpg" alt="A blue hexagonal pour painting sunbathing on a windowsill beside a small succulent" loading="lazy"/>
+          <img src="images/hex-windowsill.jpg" width="640" height="853" alt="A blue hexagonal pour painting sunbathing on a windowsill beside a small succulent" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">13</span>
@@ -215,7 +217,7 @@
 
       <figure class="art is-new" data-cat="glass" data-id="14" id="p14">
         <div class="art-wrap">
-          <img src="images/courage-in-glass.jpg" alt="Glass painting of a cosy cartoon living room scene, held up against the sky" loading="lazy"/>
+          <img src="images/courage-in-glass.jpg" width="640" height="640" alt="Glass painting of a cosy cartoon living room scene, held up against the sky" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">14</span>
@@ -226,7 +228,7 @@
 
       <figure class="art art--tall is-new" data-cat="place" data-id="15" id="p15">
         <div class="art-wrap">
-          <img src="images/riviera-red-car.jpg" alt="Painting of a little red car parked below terracotta coastal houses by a deep blue sea" loading="lazy"/>
+          <img src="images/riviera-red-car.jpg" width="640" height="853" alt="Painting of a little red car parked below terracotta coastal houses by a deep blue sea" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">15</span>
@@ -237,7 +239,7 @@
 
       <figure class="art art--tall is-new" data-cat="place" data-id="16" id="p16">
         <div class="art-wrap">
-          <img src="images/island-steps.jpg" alt="Painting of a sunny island street with striped steps, white buildings and a wavy blue border" loading="lazy"/>
+          <img src="images/island-steps.jpg" width="640" height="853" alt="Painting of a sunny island street with striped steps, white buildings and a wavy blue border" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">16</span>
@@ -248,7 +250,7 @@
 
       <figure class="art art--tall is-new" data-cat="glass floral" data-id="17" id="p17">
         <div class="art-wrap">
-          <img src="images/birds-in-hand.jpg" alt="The stained-glass birds piece held up to the window light, colours glowing through" loading="lazy"/>
+          <img src="images/birds-in-hand.jpg" width="640" height="853" alt="The stained-glass birds piece held up to the window light, colours glowing through" loading="lazy"/>
         </div>
         <figcaption>
           <span class="art-num">17</span>
@@ -352,3 +354,4 @@
   <script src="experience.js" defer></script>
 </body>
 </html>
+

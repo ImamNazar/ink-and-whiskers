@@ -90,3 +90,57 @@ test('touch navigation works on narrow phones',async({browser})=>{
   await expect(page).toHaveURL(/gallery.html$/);
   await context.close();
 });
+
+
+test('desktop exhibition is pinned and navigable', async ({page}) => {
+  await page.setViewportSize({width:1280,height:850});
+  await page.goto('/index.html');
+  const scene=page.locator('.exhibition-scene');
+  await expect(scene).toHaveClass(/is-pinned/);
+  await scene.evaluate(el=>window.scrollTo(0,el.offsetTop));
+  await expect.poll(()=>scene.evaluate(el=>getComputedStyle(el.querySelector('.exhibition-stage')).position)).toBe('sticky');
+  await page.locator('[data-scene-step="1"]').click();
+  await expect.poll(()=>scene.evaluate(el=>Number(el.style.getPropertyValue('--scene-progress')))).toBeGreaterThan(.3);
+  await expect(page.locator('.exhibition-label span').last()).toHaveText('02 / 03');
+});
+
+test('mobile exhibition swipes and retains all works', async ({page}) => {
+  await page.setViewportSize({width:375,height:780});
+  await page.goto('/index.html');
+  await expect(page.locator('.exhibition-scene')).not.toHaveClass(/is-pinned/);
+  const track=page.locator('.exhibition-track');
+  await page.locator('[data-scene-step="1"]').click();
+  await expect.poll(()=>track.evaluate(el=>el.scrollLeft)).toBeGreaterThan(100);
+  await expect(page.locator('.exhibition-panel')).toHaveCount(3);
+});
+
+test('ink field recomposes and updates palette', async ({page}) => {
+  await page.goto('/index.html');
+  const ink=page.locator('#inkFlow');
+  await expect.poll(()=>ink.evaluate(el=>el.width)).toBeGreaterThan(280);
+  const first=await ink.evaluate(el=>el.toDataURL());
+  await page.locator('#inkReset').click();
+  await expect.poll(()=>ink.evaluate(el=>el.toDataURL())).not.toBe(first);
+  const second=await ink.evaluate(el=>el.toDataURL());
+  await page.locator('[data-ink]').nth(1).click();
+  await expect.poll(()=>ink.evaluate(el=>el.toDataURL())).not.toBe(second);
+  await expect(page.locator('.desk-color-name')).toHaveText('golden afternoon');
+});
+
+test('studio pour can be operated using keyboard', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/play.html');
+  const canvas=page.locator('#pourCanvas');
+  const initial=await canvas.evaluate(el=>el.toDataURL());
+  await canvas.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Space');
+  expect(await canvas.evaluate(el=>el.toDataURL())).not.toBe(initial);
+});
+
+test('first gallery filter is visible on narrow screens',async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.goto('/gallery.html');
+  const first=page.locator('.filter').first();
+  expect(await first.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1;})).toBe(true);
+});

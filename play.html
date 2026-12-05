@@ -13,6 +13,8 @@
 
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="experience.css" />
+  <link rel="stylesheet" href="beyond.css" />
+  <script src="beyond-motion.js" defer></script>
 </head>
 <body data-page="play">
 
@@ -28,7 +30,7 @@
     </svg>
   </div>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <a href="index.html" class="nav-mark" aria-label="ink and whiskers — home">
       <svg viewBox="0 0 40 44" aria-hidden="true">
         <polygon points="20,2 38,12 38,32 20,42 2,32 2,12" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -76,8 +78,8 @@
 
     <div class="pour-studio">
       <div class="pour-canvas-wrap">
-        <canvas id="pourCanvas" width="900" height="900" aria-label="Interactive paint pouring canvas — tap or drag to drop paint"></canvas>
-        <p class="pour-hint hand" id="pourHint">tap anywhere to drop your first colour ↓</p>
+        <canvas id="pourCanvas" width="900" height="900" tabindex="0" aria-label="Interactive paint pouring canvas. Tap or drag, or use the keyboard: arrows to move, space to paint."></canvas>
+        <p class="pour-hint hand" id="pourHint">tap or press space to drop your first colour ↓</p>
       </div>
 
       <div class="pour-controls">
@@ -239,3 +241,4 @@
   <script src="play.js"></script>
 </body>
 </html>
+

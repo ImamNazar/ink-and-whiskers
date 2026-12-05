@@ -93,86 +93,25 @@
     });
   }
 
-  /* ---- Ink entry / page-wipe transitions ---- */
-  const curtain = document.getElementById('inkCurtain');
-  if (curtain) {
-    // home entry animation
-    window.addEventListener('load', () => {
-      setTimeout(() => curtain.classList.add('is-done'), reduceMotion ? 0 : 900);
-    });
-    // safety: never trap the page
-    setTimeout(() => curtain.classList.add('is-done'), 2500);
-  }
-
+  /* Exhibition page transition: no delay for modified clicks or same-page links. */
   const wipe = document.getElementById('inkWipe');
   if (wipe) {
-    // wipe-in on subpages
-    requestAnimationFrame(() => wipe.classList.add('is-done'));
-
-    // wipe-out on internal navigation
-    if (!reduceMotion) {
-      document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href]');
-        if (!a) return;
-        const href = a.getAttribute('href');
-        const isInternalPage = /^(index|gallery|artist|play)\.html/.test(href);
-        if (!isInternalPage || a.target === '_blank') return;
-        // same page + hash → let it scroll
-        const [file, hash] = href.split('#');
-        const current = location.pathname.split('/').pop() || 'index.html';
-        if (file === current && hash) return;
-
-        e.preventDefault();
-        wipe.classList.remove('is-done');
-        wipe.classList.add('is-leaving');
-        setTimeout(() => { location.href = href; }, 420);
-      });
-    }
-  }
-
-  /* ---- Custom cursor (desktop only) ---- */
-  const hasFinePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (hasFinePointer) {
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    if (dot && ring) {
-      let mx = innerWidth / 2, my = innerHeight / 2;
-      let rx = mx, ry = my;
-
-      window.addEventListener('mousemove', (e) => {
-        mx = e.clientX; my = e.clientY;
-        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-      });
-
-      const loop = () => {
-        rx += (mx - rx) * 0.18;
-        ry += (my - ry) * 0.18;
-        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-        requestAnimationFrame(loop);
-      };
-      loop();
-
-      const HOVER_SEL = 'a, button, .art, .palette span, .filter, .scroll-cue, .btn, .easel-card, .door, canvas, .mood-word, .swatch';
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.closest(HOVER_SEL)) document.body.classList.add('is-hovering');
-      });
-      document.addEventListener('mouseout', (e) => {
-        if (e.target.closest(HOVER_SEL)) document.body.classList.remove('is-hovering');
-      });
-    }
-  }
-
-  /* ---- Scroll progress hex ---- */
-  const hexFill = document.getElementById('hexFill');
-  if (hexFill) {
-    const onScroll = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const p = max > 0 ? h.scrollTop / max : 0;
-      hexFill.style.transform = `scaleY(${p})`;
-    };
-    document.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    const settle = () => { wipe.classList.remove('is-leaving'); wipe.classList.add('is-done'); };
+    requestAnimationFrame(settle);
+    addEventListener('pageshow', settle);
+    let leaving = false;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.download || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const next = new URL(a.href, location.href);
+      if (next.origin !== location.origin || !/\/(index|gallery|artist|play)\.html$/.test(next.pathname) || next.pathname === location.pathname) return;
+      e.preventDefault();
+      if (leaving) return;
+      leaving = true;
+      wipe.classList.remove('is-done');
+      wipe.classList.add('is-leaving');
+      setTimeout(() => { leaving = false; location.assign(next.href); }, 460);
+    });
   }
 
   /* ---- Reveal on scroll ---- */
@@ -191,50 +130,31 @@
     revealEls.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* ---- Easel strip: drag to scroll + gentle drift ---- */
+  /* Easel strip: native touch scrolling and thresholded mouse drag. */
   const track = document.getElementById('easelTrack');
   if (track) {
-    let isDown = false, startX = 0, startScroll = 0, dragged = false;
-
-    track.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('a')) return;
-      isDown = true; dragged = false;
-      startX = e.clientX; startScroll = track.scrollLeft;
-      track.classList.add('is-dragging');
+    let start = null, dragged = false;
+    track.addEventListener('dragstart', e => e.preventDefault());
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      start = {x:e.clientX, scroll:track.scrollLeft, id:e.pointerId};
+      dragged = false;
     });
-    window.addEventListener('pointermove', (e) => {
-      if (!isDown) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) dragged = true;
-      track.scrollLeft = startScroll - dx;
+    addEventListener('pointermove', e => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x;
+      if (Math.abs(dx) > 7) { dragged = true; track.classList.add('is-dragging'); }
+      if (dragged) track.scrollLeft = start.scroll - dx;
     });
-    window.addEventListener('pointerup', () => {
-      isDown = false;
-      track.classList.remove('is-dragging');
-    });
-    // stop link clicks after a drag
-    track.addEventListener('click', (e) => {
-      if (dragged) { e.preventDefault(); dragged = false; }
+    const release = () => { start = null; track.classList.remove('is-dragging'); };
+    addEventListener('pointerup', release);
+    addEventListener('pointercancel', release);
+    track.addEventListener('click', e => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
     }, true);
-
-    // gentle auto-drift until first interaction
-    if (!reduceMotion) {
-      let drifting = true;
-      const stop = () => { drifting = false; };
-      track.addEventListener('pointerdown', stop, { once: true });
-      track.addEventListener('wheel', stop, { once: true });
-      track.addEventListener('focusin', stop, { once: true });
-      track.addEventListener('keydown', stop, { once: true });
-      track.addEventListener('touchstart', stop, { once: true, passive: true });
-      const drift = () => {
-        if (drifting && !isDown) {
-          track.scrollLeft += 0.35;
-          if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) drifting = false;
-        }
-        if (drifting) requestAnimationFrame(drift);
-      };
-      setTimeout(() => requestAnimationFrame(drift), 2200);
-    }
+    document.querySelectorAll('[data-easel-step]').forEach(btn => btn.addEventListener('click', () => {
+      track.scrollBy({left:Number(btn.dataset.easelStep)*track.clientWidth*.8, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }));
   }
 
   /* ---- Gallery filters ---- */
@@ -381,3 +301,4 @@
     document.addEventListener('scroll', maybePeek, { passive: true });
   }
 })();
+

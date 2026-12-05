@@ -20,6 +20,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Run responsive and interaction checks
         run: npx playwright test tests/living-sketchbook.spec.cjs --reporter=line
+      - name: Capture desktop and mobile review images
+        run: npx playwright test tests/visual-preview.spec.cjs --reporter=line
+      - name: Upload visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-the-canvas-visual-preview
+          path: visual-preview/
+          if-no-files-found: error
       - name: Upload test report on failure
         if: failure()
         uses: actions/upload-artifact@v4
@@ -27,3 +35,4 @@ jobs:
           name: playwright-results
           path: test-results/
           if-no-files-found: ignore
+

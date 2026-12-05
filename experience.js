@@ -6,35 +6,6 @@
   const motionOK = () => !reduced.matches;
   const desktopMotion = () => motionOK() && fine.matches && innerWidth > 800;
 
-  // Animated headings: visible by default; only animate with browser support.
-  if (motionOK() && 'IntersectionObserver' in window) {
-    const headings = document.querySelectorAll('.section-head .display, .easel-head .display, .play-head .display, .page-hero .display, .manifesto .display');
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.animate([{opacity:.65, transform:'translateY(15px)'},{opacity:1,transform:'translateY(0)'}],{duration:700,easing:'cubic-bezier(.2,.6,.2,1)'});
-      observer.unobserve(entry.target);
-    }),{threshold:.15});
-    headings.forEach(h => observer.observe(h));
-  }
-
-  // Parallax only on fine-pointer desktop; no scroll hijacking or layout movement.
-  const layers = Array.from(document.querySelectorAll('.hero-art .float-hex, .hero-art .float-blob'));
-  let queued = false;
-  const updateLayers = () => {
-    queued = false;
-    if (!desktopMotion()) { layers.forEach(el => el.style.removeProperty('--drift-y')); return; }
-    const hero = document.querySelector('.hero');
-    if (!hero) return;
-    const rect = hero.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > innerHeight) return;
-    const progress = Math.max(-1, Math.min(1,(innerHeight / 2 - rect.top - rect.height / 2)/innerHeight));
-    layers.forEach((el,i) => el.style.setProperty('--drift-y', (progress * (i+1) * 13).toFixed(1)+'px'));
-  };
-  addEventListener('scroll', () => { if (!queued) {queued=true;requestAnimationFrame(updateLayers);} }, {passive:true});
-  addEventListener('resize', updateLayers, {passive:true});
-  reduced.addEventListener('change', updateLayers);
-  updateLayers();
-
   // Artwork lightbox ambient colour; the original artwork stays unfiltered.
   const lightbox = document.getElementById('lightbox');
   if (lightbox) {
@@ -60,7 +31,7 @@
       canvas.style.setProperty('--ink-one',button.dataset.ink);
       canvas.style.setProperty('--ink-two',button.dataset.inkTwo);
       label.textContent = button.dataset.name;
-      if (motionOK()) canvas.animate([{transform:'scale(.96) rotate(-2deg)',opacity:.7},{transform:'scale(1) rotate(0)',opacity:1}],{duration:450,easing:'ease-out'});
+      canvas.dispatchEvent(new CustomEvent('inkpalette', {detail:{one:button.dataset.ink,two:button.dataset.inkTwo}}));
     };
     buttons.forEach(button=>button.addEventListener('click',()=>choose(button)));
     if (buttons[0]) choose(buttons[0]);

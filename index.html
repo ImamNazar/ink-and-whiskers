@@ -13,6 +13,8 @@
 
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="experience.css" />
+  <link rel="stylesheet" href="beyond.css" />
+  <script src="beyond-motion.js" defer></script>
 </head>
 <body data-page="home">
 
@@ -50,7 +52,7 @@
   </div>
 
   <!-- NAV -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <a href="index.html" class="nav-mark" aria-label="ink and whiskers — home">
       <svg viewBox="0 0 40 44" aria-hidden="true">
         <polygon points="20,2 38,12 38,32 20,42 2,32 2,12" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -110,13 +112,13 @@
 
       <figure class="hero-art">
         <div class="hex-frame">
-          <img src="images/stained-glass-birds.jpg" alt="A glass-paint piece of a blue peacock and a phoenix surrounded by pink roses, sunflowers and emerald leaves." />
+          <img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="A glass-paint piece of a blue peacock and a phoenix surrounded by pink roses, sunflowers and emerald leaves." />
         </div>
 
         <!-- floating secondary portrait -->
         <div class="hero-portrait">
           <div class="hex-frame hex-frame--small">
-            <img src="images/thabu-golden.jpg" alt="Thabu Jacob in golden afternoon light, looking up into the sun." />
+            <img src="images/thabu-golden.jpg" width="1050" height="1400" alt="Thabu Jacob in golden afternoon light, looking up into the sun." />
             <div class="paint-blend paint-blend--gold" aria-hidden="true"></div>
           </div>
           <span class="hand portrait-tag">— the painter</span>
@@ -132,45 +134,59 @@
         <span class="float-blob" aria-hidden="true"></span>
       </figure>
     </div>
+    <div class="hero-index"><span>Thabu Jacob · Australia</span><a href="#selectedWorks">Scroll to explore ↓</a><span>01 — 04</span></div>
   </header>
+
+<section class="exhibition-scene" id="selectedWorks" aria-label="Selected works">
+  <div class="exhibition-stage">
+    <div class="exhibition-label"><span>Selected works</span><span>01 — 03</span></div>
+    <div class="exhibition-track">
+      <figure class="exhibition-panel"><img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="Peacock and phoenix surrounded by flowers" loading="lazy"><figcaption><span>01 / Glass paint</span><h2>The birds stole<br>the spotlight.</h2><p>A peacock, a phoenix and a garden of colour.</p><a href="gallery.html#p1">Explore artwork ↗</a></figcaption></figure>
+      <figure class="exhibition-panel"><img src="images/kitten-daisies.jpg" width="640" height="853" alt="Ginger and white kitten among daisies" loading="lazy"><figcaption><span>02 / Acrylic</span><h2>Sun on<br>his face.</h2><p>A small moment of warmth, caught in acrylic.</p><a href="gallery.html#p8">Explore artwork ↗</a></figcaption></figure>
+      <figure class="exhibition-panel"><img src="images/ocean-pour.jpg" width="1440" height="1080" alt="Blue and silver acrylic pour" loading="lazy"><figcaption><span>03 / Acrylic pour</span><h2>And this time,<br>for herself.</h2><p>Blue, silver and the unpredictable movement of paint.</p><a href="gallery.html#p5">Explore artwork ↗</a></figcaption></figure>
+    </div>
+    <div class="exhibition-meter" aria-hidden="true"><span></span></div>
+    <div class="exhibition-controls" aria-label="Selected works navigation"><button type="button" data-scene-step="-1" aria-label="Previous selected work">←</button><button type="button" data-scene-step="1" aria-label="Next selected work">→</button></div>
+  </div>
+</section>
 
   <!-- FRESH OFF THE EASEL -->
   <section class="easel reveal" aria-label="Newest paintings">
     <div class="easel-head">
       <p class="kicker">— fresh off the easel</p>
       <h2 class="display">the newest colours</h2>
-      <p class="lede easel-hint"><span class="hand">drag sideways, or just let them drift →</span></p>
+      <p class="lede easel-hint"><span class="hand">scroll, swipe or use the arrows →</span></p>
     </div>
 
     <div class="easel-track" id="easelTrack" tabindex="0" aria-label="Scrollable strip of new paintings">
       <a class="easel-card" href="gallery.html#p8">
         <span class="new-drop" aria-hidden="true">new</span>
-        <img src="images/kitten-daisies.jpg" alt="Painting of a ginger and white kitten looking up at a blue sky, surrounded by daisies." loading="lazy"/>
+        <img src="images/kitten-daisies.jpg" width="640" height="853" alt="Painting of a ginger and white kitten looking up at a blue sky, surrounded by daisies." loading="lazy"/>
         <span class="easel-cap"><span class="hand">sun on his face, daisies everywhere</span></span>
       </a>
       <a class="easel-card easel-card--sq" href="gallery.html#p10">
         <span class="new-drop" aria-hidden="true">new</span>
-        <img src="images/storm-pour.jpg" alt="A large square acrylic pour canvas in stormy blues, silvers and whites, leaning against a wall." loading="lazy"/>
+        <img src="images/storm-pour.jpg" width="1080" height="810" alt="A large square acrylic pour canvas in stormy blues, silvers and whites, leaning against a wall." loading="lazy"/>
         <span class="easel-cap"><span class="hand">a storm she poured on purpose</span></span>
       </a>
       <a class="easel-card" href="gallery.html#p9">
         <span class="new-drop" aria-hidden="true">new</span>
-        <img src="images/banksia-bloom.jpg" alt="Bold acrylic painting of banksia and native blooms in reds, greens and gold on a magenta background." loading="lazy"/>
+        <img src="images/banksia-bloom.jpg" width="640" height="640" alt="Bold acrylic painting of banksia and native blooms in reds, greens and gold on a magenta background." loading="lazy"/>
         <span class="easel-cap"><span class="hand">the natives, back and louder</span></span>
       </a>
       <a class="easel-card easel-card--sq" href="gallery.html#p11">
         <span class="new-drop" aria-hidden="true">new</span>
-        <img src="images/hex-pour-ember.jpg" alt="Hexagonal acrylic pour held in a hand — embers of red, gold and white swirling through deep blue." loading="lazy"/>
+        <img src="images/hex-pour-ember.jpg" width="640" height="853" alt="Hexagonal acrylic pour held in a hand — embers of red, gold and white swirling through deep blue." loading="lazy"/>
         <span class="easel-cap"><span class="hand">embers in a blue sea</span></span>
       </a>
       <a class="easel-card" href="gallery.html#p15">
         <span class="new-drop" aria-hidden="true">new</span>
-        <img src="images/riviera-red-car.jpg" alt="Painting of a little red car parked below terracotta coastal houses by the sea." loading="lazy"/>
+        <img src="images/riviera-red-car.jpg" width="640" height="853" alt="Painting of a little red car parked below terracotta coastal houses by the sea." loading="lazy"/>
         <span class="easel-cap"><span class="hand">somewhere with warm windows</span></span>
       </a>
       <a class="easel-card" href="gallery.html#p16">
         <span class="new-drop" aria-hidden="true">new</span>
-        <img src="images/island-steps.jpg" alt="Painting of a sunny island street with striped steps and a wavy blue painted border." loading="lazy"/>
+        <img src="images/island-steps.jpg" width="640" height="853" alt="Painting of a sunny island street with striped steps and a wavy blue painted border." loading="lazy"/>
         <span class="easel-cap"><span class="hand">steps to the sun</span></span>
       </a>
       <a class="easel-card easel-card--more" href="gallery.html">
@@ -180,6 +196,7 @@
         </span>
       </a>
     </div>
+    <div class="easel-controls" aria-label="Newest paintings navigation"><button type="button" data-easel-step="-1" aria-label="Previous paintings">←</button><button type="button" data-easel-step="1" aria-label="Next paintings">→</button></div>
   </section>
 
   <!-- MANIFESTO -->
@@ -203,17 +220,17 @@
     <div class="doors-grid">
       <a class="door" href="gallery.html">
         <div class="door-hex">
-          <img src="images/stained-glass-birds.jpg" alt="" loading="lazy"/>
+          <img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="" loading="lazy"/>
           <div class="paint-blend paint-blend--teal" aria-hidden="true"></div>
         </div>
         <h3 class="display door-title">the gallery</h3>
-        <p class="door-blurb">nineteen paintings, each one a feeling. filters, stories, the lot.</p>
+        <p class="door-blurb">seventeen paintings, each one a feeling. filters, stories, the lot.</p>
         <span class="door-cue hand">step inside →</span>
       </a>
 
       <a class="door" href="artist.html">
         <div class="door-hex">
-          <img src="images/thabu-portrait.jpg" alt="" loading="lazy"/>
+          <img src="images/thabu-portrait.jpg" width="1050" height="1400" alt="" loading="lazy"/>
           <div class="paint-blend paint-blend--rose" aria-hidden="true"></div>
         </div>
         <h3 class="display door-title">the artist</h3>
@@ -223,7 +240,7 @@
 
       <a class="door" href="play.html">
         <div class="door-hex door-hex--paint">
-          <img src="images/hex-pour-rainbow.jpg" alt="" loading="lazy"/>
+          <img src="images/hex-pour-rainbow.jpg" width="1200" height="1600" alt="" loading="lazy"/>
           <div class="paint-blend paint-blend--gold" aria-hidden="true"></div>
         </div>
         <h3 class="display door-title">the play studio</h3>
@@ -236,7 +253,7 @@
   <!-- PROCESS TEASE -->
   <section class="process reveal">
     <figure class="process-img">
-      <img src="images/painters-hand.jpg" alt="A hand covered in blue, green and red paint, held up to a window with grass outside." loading="lazy"/>
+      <img src="images/painters-hand.jpg" width="640" height="1136" alt="A hand covered in blue, green and red paint, held up to a window with grass outside." loading="lazy"/>
       <span class="process-tag hand">and then she started painting again.</span>
     </figure>
     <div class="process-text">
@@ -274,7 +291,7 @@
         <button class="sketch-cat-button" id="sketchCat" type="button" aria-controls="sketchCatNote">🐈 ask the studio cat</button>
         <p class="sketch-cat-note" id="sketchCatNote" aria-live="polite" hidden></p>
       </div>
-      <div class="desk-ink" role="img" aria-label="Decorative abstract ink shapes that change colour when a palette is selected"></div>
+      <div class="desk-art"><div class="desk-ink" role="img" aria-label="Abstract marbled ink in the chosen palette"><canvas id="inkFlow" aria-hidden="true"></canvas></div><div class="desk-ink-controls"><span>Tap or move across the ink</span><button id="inkReset" type="button">Recompose ↻</button></div></div>
     </div>
   </section>
 
@@ -350,3 +367,4 @@
   <script src="experience.js" defer></script>
 </body>
 </html>
+
