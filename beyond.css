@@ -55,3 +55,20 @@ body{background:var(--ex-paper);color:var(--ex-ink);cursor:auto}
 .exhibition-meter span{display:block;width:100%;height:2px;background:#eae4d8;transform-origin:left;transform:scaleX(var(--scene-progress,0))}
 @media(min-width:900px) and (prefers-reduced-motion:no-preference){.exhibition-scene.is-pinned{height:300vh}.is-pinned .exhibition-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}.is-pinned .exhibition-track{overflow:visible;scroll-snap-type:none;transform:translate3d(var(--scene-x,0px),0,0)}}
 @media(max-width:899px){.exhibition-panel{grid-template-columns:1fr;gap:22px;flex-basis:90%}.exhibition-panel img{height:48svh}.exhibition-panel h2{font-size:clamp(36px,9vw,64px)}}
+
+@keyframes exhibition-reveal{from{clip-path:inset(0 0 18% 0);opacity:.45}to{clip-path:inset(0);opacity:1}}
+@keyframes editorial-rise{from{transform:translateY(.18em);opacity:.45}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.ex-reveal.ex-entered{animation:editorial-rise .85s cubic-bezier(.2,.7,.2,1) both}
+.art-wrap.ex-reveal.ex-entered{animation:exhibition-reveal 1.15s cubic-bezier(.2,.7,.2,1) both}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.art-wrap img{transform:translate(var(--art-x,0px),var(--art-y,0px));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+}
+.art-grid .art-wrap{outline:1px solid #20231f18;outline-offset:5px}
+.art-grid .art:focus-visible{outline:2px solid var(--ex-green);outline-offset:12px}
+.exhibition-panel a:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.exhibition-label span:last-child{font-variant-numeric:tabular-nums}
+.play-index{display:flex;flex-wrap:wrap;gap:16px 28px;border-top:1px solid #20231f44;padding-top:24px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.05em}
+.pour-studio,.mood-studio,.jar-studio,.quiz-studio{border-radius:0}
+@media(prefers-reduced-motion:reduce){.ex-reveal,.ex-reveal.ex-entered{animation:none!important;clip-path:none!important}}
