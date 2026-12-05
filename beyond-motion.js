@@ -58,3 +58,25 @@ function init(){
  });
  schedule();
 })();
+
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const fine=matchMedia('(hover: hover) and (pointer: fine)');
+ if(!('IntersectionObserver' in window))return;
+ const targets=document.querySelectorAll('.exhibition-panel h2,.page-title,.manifesto-text,.play-head .display,.process-text .display,.moments-head .display,.art-wrap');
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.add('ex-entered');observer.unobserve(entry.target);
+  }
+ },{threshold:.12});
+ for(const el of targets){el.classList.add('ex-reveal');observer.observe(el);}
+ for(const art of document.querySelectorAll('.art-wrap')){
+  art.addEventListener('pointermove',e=>{
+   if(reduced.matches||!fine.matches)return;
+   const r=art.getBoundingClientRect();
+   art.style.setProperty('--art-x',((e.clientX-r.left)/r.width-.5)*8+'px');
+   art.style.setProperty('--art-y',((e.clientY-r.top)/r.height-.5)*8+'px');
+  },{passive:true});
+  art.addEventListener('pointerleave',()=>{art.style.removeProperty('--art-x');art.style.removeProperty('--art-y');});
+ }
+})();
