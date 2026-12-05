@@ -152,7 +152,7 @@ for(const width of [390,1280]){
     await page.goto('/index.html');
     await page.evaluate(()=>document.fonts.ready);
     const offset=async(selector)=>page.locator(selector).first().evaluate(el=>parseFloat(getComputedStyle(el).getPropertyValue('--lg-y'))||0);
-    await expect.poll(()=>offset('.hero-orbit')).not.toBe(0);
+    await expect.poll(()=>page.locator('.hero-orbit').evaluate(el=>el.style.getPropertyValue('--lg-y'))).toBe('0.00px');
     const a=await offset('.hero-orbit'),b=await offset('.frame-kitten');
     await page.evaluate(()=>scrollTo({top:170,behavior:'instant'}));
     await expect.poll(async()=>Math.abs(await offset('.hero-orbit')-a)).toBeGreaterThan(10);

@@ -47,6 +47,9 @@
       let y;
       if(ambient.includes(el)) {
         y=clamp(Math.sin(scrollY/(height*1.3))*height*d,-height*.24,height*.24);
+      } else if(el.closest(".living-hero,.living-cover,.painter--page")) {
+        // Keep the carefully composed opening frame intact, then let the layers drift.
+        y=clamp(Math.max(0,scrollY)*d*(phone?.86:1),-max,max);
       } else {
         const rect=el.getBoundingClientRect();
         y=clamp((height*.48-(rect.top-previous+rect.height*.5))*d*(phone?.86:1),-max,max);
