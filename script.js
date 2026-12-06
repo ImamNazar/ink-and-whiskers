@@ -60,7 +60,13 @@
           meta: 'acrylic on canvas · new' },
     17: { title: 'held up to the light',
           caption: 'glass paint only really wakes up when the sun walks through it ✨',
-          meta: 'glass paint · in the wild · new' }
+          meta: 'glass paint · in the wild · new' },
+    18: { title: 'A lil ink, a lil whisker',
+          caption: 'A lil ink ,a lil whisker 🐱',
+          meta: 'painting on canvas · 16 October · new' },
+    19: { title: 'His habit. Her character.',
+          caption: 'His habit.Her character #doublestandards',
+          meta: 'painting on canvas · 30 October · new' }
   };
 
   /* ---- Responsive primary navigation ---- */

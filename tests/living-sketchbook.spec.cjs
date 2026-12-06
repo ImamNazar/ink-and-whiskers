@@ -190,3 +190,25 @@ test('gallery hero foreground is legible and cat shortcut works',async({page})=>
   await cat.click();
   await expect(page).toHaveURL(/#artistsDesk$/);
 });
+
+test('new October artworks are included, filterable, and open with their original captions',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/index.html');
+  await expect(page.locator('#easelTrack .easel-card').first()).toHaveAttribute('href','gallery.html#p19');
+  await page.goto('/gallery.html#p19');
+  await expect(page.locator('#lightbox')).toHaveClass(/is-open/);
+  await expect(page.locator('#lbTitle')).toHaveText('His habit. Her character.');
+  await expect(page.locator('#lbWords')).toHaveText('His habit.Her character #doublestandards');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.art')).toHaveCount(19);
+  await page.locator('[data-filter="figures"]').click();
+  await expect(page.locator('.art:not(.is-hidden)')).toHaveCount(2);
+  await page.locator('#p18').click();
+  await expect(page.locator('#lbTitle')).toHaveText('A lil ink, a lil whisker');
+  await expect(page.locator('#lbWords')).toHaveText('A lil ink ,a lil whisker 🐱');
+  await page.keyboard.press('Escape');
+  await page.locator('[data-filter="cat"]').click();
+  await expect(page.locator('#p18')).toBeVisible();
+  await expect(page.locator('#p19')).toBeHidden();
+});
