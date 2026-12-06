@@ -15,8 +15,10 @@
   <link rel="stylesheet" href="experience.css" />
   <link rel="stylesheet" href="beyond.css" />
   <script src="beyond-motion.js" defer></script>
+  <link rel="stylesheet" href="living/gallery.css" />
+  <script src="living/gallery.js" defer></script>
 </head>
-<body data-page="gallery">
+<body class="living-gallery" data-page="gallery">
 
   <div class="ink-wipe ink-wipe--in" id="inkWipe" aria-hidden="true"></div>
 
@@ -30,13 +32,15 @@
     </svg>
   </div>
 
+  <div class="living-atmosphere" aria-hidden="true"><div class="atmosphere-wash" data-depth=".18"></div><div class="atmosphere-botany" data-depth="-.10"></div><div class="atmosphere-grain"></div></div>
+  <div class="living-progress" aria-hidden="true"><span></span></div>
   <nav class="nav" aria-label="Main navigation">
     <a href="index.html" class="nav-mark" aria-label="ink and whiskers — home">
       <svg viewBox="0 0 40 44" aria-hidden="true">
         <polygon points="20,2 38,12 38,32 20,42 2,32 2,12" fill="none" stroke="currentColor" stroke-width="2"/>
         <text x="20" y="27" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="currentColor">i</text>
       </svg>
-      <span>ink &amp; whiskers</span>
+      <span>ink <i>&amp;</i> whiskers</span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="primaryNav">
@@ -49,7 +53,8 @@
   </nav>
 
   <!-- PAGE HERO -->
-  <header class="page-hero page-hero--gallery">
+  <header class="page-hero page-hero--gallery living-cover living-scene" data-scene="night">
+    <div class="cover-collage" aria-hidden="true"><img data-depth=".21" src="images/waratah.jpg" width="1600" height="1600" alt=""><img data-depth="-.16" src="images/kitten-daisies.jpg" width="640" height="853" alt=""><span class="cover-star" data-depth=".30">✿</span></div><div class="cover-copy" data-depth="-.045">
     <p class="kicker">— the gallery</p>
     <h1 class="display page-title">small things,<br/><em>big colour.</em></h1>
     <p class="lede page-lede">
@@ -57,23 +62,48 @@
       was saying at the time — the newest ones wear a little
       <span class="new-drop new-drop--inline">new</span> drop.
     </p>
+    <a class="living-text-link" href="#gallery">Explore all 19 works ↓</a></div>
   </header>
 
   <!-- GALLERY -->
-  <section class="gallery gallery--page" id="gallery">
+  <section class="gallery gallery--page living-scene" data-scene="cream" id="gallery">
     <div class="filters filters--page" role="group" aria-label="Filter artwork">
       <button class="filter is-active" data-filter="all" aria-pressed="true">all</button>
       <button class="filter" data-filter="pour" aria-pressed="false">pours</button>
       <button class="filter" data-filter="glass" aria-pressed="false">stained glass</button>
       <button class="filter" data-filter="floral" aria-pressed="false">florals</button>
       <button class="filter" data-filter="cat" aria-pressed="false">whiskers</button>
+      <button class="filter" data-filter="figures" aria-pressed="false">figures</button>
       <button class="filter" data-filter="place" aria-pressed="false">sunny places</button>
     </div>
 
     <div class="art-grid" id="artGrid">
 
+      <figure class="art art--tall is-new" data-cat="figures" data-id="19" id="p19">
+        <div class="art-wrap" data-depth=".027">
+          <img src="images/his-habit-her-character.jpg" width="620" height="800" alt="A red and black painting of a woman in profile beside a lamp, on a wooden easel" loading="lazy"/>
+        </div>
+        <figcaption>
+          <span class="art-num">19</span>
+          <span class="art-title">His habit. Her character.</span>
+          <span class="art-meta">painting on canvas · 30 October · new</span>
+        </figcaption>
+      </figure>
+
+      <figure class="art art--tall is-new" data-cat="cat figures" data-id="18" id="p18">
+        <div class="art-wrap" data-depth=".027">
+          <img src="images/a-lil-ink-a-lil-whisker.jpg" width="490" height="625" alt="A woman in red and an orange cat sitting together beneath hearts and purple clouds" loading="lazy"/>
+        </div>
+        <figcaption>
+          <span class="art-num">18</span>
+          <span class="art-title">A lil ink, a lil whisker</span>
+          <span class="art-meta">painting on canvas · 16 October · new</span>
+        </figcaption>
+      </figure>
+
+
       <figure class="art art--tall art--feature" data-cat="glass floral" data-id="1" id="p1">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/stained-glass-birds.jpg" width="1200" height="1600" alt="Stained-glass painting of a peacock and phoenix among roses and sunflowers" loading="lazy"/>
         </div>
         <figcaption>
@@ -84,7 +114,7 @@
       </figure>
 
       <figure class="art" data-cat="cat" data-id="2" id="p2">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/cat-daisies.jpg" width="1200" height="1600" alt="Painting of a ginger and white cat in a field of daisies" loading="lazy"/>
         </div>
         <figcaption>
@@ -106,7 +136,7 @@
       </figure>
 
       <figure class="art art--tall" data-cat="floral" data-id="4" id="p4">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/waratah.jpg" width="1600" height="1600" alt="Bold acrylic painting of a red waratah and banksia flowers on a deep magenta background" loading="lazy"/>
         </div>
         <figcaption>
@@ -117,7 +147,7 @@
       </figure>
 
       <figure class="art art--wide" data-cat="pour" data-id="5" id="p5">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/ocean-pour.jpg" width="1440" height="1080" alt="Acrylic pour painting in stormy blues, whites and silvers" loading="lazy"/>
         </div>
         <figcaption>
@@ -150,7 +180,7 @@
       </figure>
 
       <figure class="art art--tall is-new" data-cat="cat" data-id="8" id="p8">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/kitten-daisies.jpg" width="640" height="853" alt="Painting of a ginger and white kitten looking up at a blue summer sky, surrounded by white daisies" loading="lazy"/>
         </div>
         <figcaption>
@@ -161,7 +191,7 @@
       </figure>
 
       <figure class="art is-new" data-cat="floral" data-id="9" id="p9">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/banksia-bloom.jpg" width="640" height="640" alt="Bold acrylic painting of banksia and native blooms in red, green and gold on a magenta background" loading="lazy"/>
         </div>
         <figcaption>
@@ -172,7 +202,7 @@
       </figure>
 
       <figure class="art art--wide is-new" data-cat="pour" data-id="10" id="p10">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/storm-pour.jpg" width="1080" height="810" alt="A large square acrylic pour canvas in stormy blues, silvers and whites" loading="lazy"/>
         </div>
         <figcaption>
@@ -205,7 +235,7 @@
       </figure>
 
       <figure class="art is-new" data-cat="pour" data-id="13" id="p13">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/hex-windowsill.jpg" width="640" height="853" alt="A blue hexagonal pour painting sunbathing on a windowsill beside a small succulent" loading="lazy"/>
         </div>
         <figcaption>
@@ -216,7 +246,7 @@
       </figure>
 
       <figure class="art is-new" data-cat="glass" data-id="14" id="p14">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/courage-in-glass.jpg" width="640" height="640" alt="Glass painting of a cosy cartoon living room scene, held up against the sky" loading="lazy"/>
         </div>
         <figcaption>
@@ -227,7 +257,7 @@
       </figure>
 
       <figure class="art art--tall is-new" data-cat="place" data-id="15" id="p15">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/riviera-red-car.jpg" width="640" height="853" alt="Painting of a little red car parked below terracotta coastal houses by a deep blue sea" loading="lazy"/>
         </div>
         <figcaption>
@@ -238,7 +268,7 @@
       </figure>
 
       <figure class="art art--tall is-new" data-cat="place" data-id="16" id="p16">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/island-steps.jpg" width="640" height="853" alt="Painting of a sunny island street with striped steps, white buildings and a wavy blue border" loading="lazy"/>
         </div>
         <figcaption>
@@ -249,7 +279,7 @@
       </figure>
 
       <figure class="art art--tall is-new" data-cat="glass floral" data-id="17" id="p17">
-        <div class="art-wrap">
+        <div class="art-wrap" data-depth=".027">
           <img src="images/birds-in-hand.jpg" width="640" height="853" alt="The stained-glass birds piece held up to the window light, colours glowing through" loading="lazy"/>
         </div>
         <figcaption>
@@ -265,7 +295,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="hello reveal" id="hello">
+  <section class="hello reveal living-scene" data-scene="night" id="hello">
     <p class="kicker">— say hi</p>
     <h2 class="display">if a piece <em>spoke</em> to you,<br/>i'd love to know.</h2>
     <p class="lede">

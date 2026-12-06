@@ -31,3 +31,24 @@ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   }
  });
 }
+for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+ test('capture living gallery depth at '+viewport.width,async({page})=>{
+  await page.setViewportSize(viewport);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/index.html');
+  await page.evaluate(()=>document.fonts.ready);
+  await page.waitForTimeout(1500);
+  for(const y of [0,160,320]){
+   await page.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);
+   await page.waitForTimeout(200);
+   await page.screenshot({path:path.join(out,'motion-'+viewport.width+'-'+y+'.png')});
+  }
+  for(const [name,selector] of [['letter','.living-letter'],['flowers','.trail-chapter'],['whiskers','.trail-chapter:nth-of-type(2)'],['colour','.trail-chapter:nth-of-type(3)']]){
+   const el=page.locator(selector).first();
+   if(!await el.count())continue;
+   await el.evaluate(el=>scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:'instant'}));
+   await page.waitForTimeout(300);
+   await page.screenshot({path:path.join(out,name+'-'+viewport.width+'.png')});
+  }
+ });
+}

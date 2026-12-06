@@ -15,8 +15,10 @@
   <link rel="stylesheet" href="experience.css" />
   <link rel="stylesheet" href="beyond.css" />
   <script src="beyond-motion.js" defer></script>
+  <link rel="stylesheet" href="living/gallery.css" />
+  <script src="living/gallery.js" defer></script>
 </head>
-<body data-page="artist">
+<body class="living-gallery" data-page="artist">
 
   <div class="ink-wipe ink-wipe--in" id="inkWipe" aria-hidden="true"></div>
 
@@ -30,13 +32,15 @@
     </svg>
   </div>
 
+  <div class="living-atmosphere" aria-hidden="true"><div class="atmosphere-wash" data-depth=".18"></div><div class="atmosphere-botany" data-depth="-.10"></div><div class="atmosphere-grain"></div></div>
+  <div class="living-progress" aria-hidden="true"><span></span></div>
   <nav class="nav" aria-label="Main navigation">
     <a href="index.html" class="nav-mark" aria-label="ink and whiskers — home">
       <svg viewBox="0 0 40 44" aria-hidden="true">
         <polygon points="20,2 38,12 38,32 20,42 2,32 2,12" fill="none" stroke="currentColor" stroke-width="2"/>
         <text x="20" y="27" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="currentColor">i</text>
       </svg>
-      <span>ink &amp; whiskers</span>
+      <span>ink <i>&amp;</i> whiskers</span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="primaryNav">
@@ -49,10 +53,10 @@
   </nav>
 
   <!-- PAINTER (about) -->
-  <section class="painter painter--page" id="painter">
+  <section class="painter painter--page living-scene" data-scene="rose" id="painter">
     <div class="painter-grid">
       <div class="painter-visual">
-        <div class="portrait-stack">
+        <div class="portrait-stack" data-depth=".16">
           <div class="hex-portrait hex-portrait--main">
             <img src="images/thabu-portrait.jpg" width="1050" height="1400" alt="Thabu Jacob smiling, with framed artwork on a shelf behind her." />
             <div class="paint-blend paint-blend--rose" aria-hidden="true"></div>
@@ -85,7 +89,7 @@
         </div>
       </div>
 
-      <div class="painter-text">
+      <div class="painter-text" data-depth="-.045">
         <p class="kicker">— the painter behind the paint</p>
         <h1 class="display">
           meet <em>thabu</em><br/>
@@ -106,8 +110,8 @@
   </section>
 
   <!-- PROCESS -->
-  <section class="process reveal">
-    <figure class="process-img">
+  <section class="process reveal living-scene" data-scene="cream">
+    <figure class="process-img" data-depth=".055">
       <img src="images/painters-hand.jpg" width="640" height="1136" alt="A hand covered in blue, green and red paint, held up to a window with grass outside." loading="lazy"/>
       <span class="process-tag hand">and then she started painting again.</span>
     </figure>
@@ -129,7 +133,7 @@
   </section>
 
   <!-- MOMENTS / Collage -->
-  <section class="moments reveal" id="moments">
+  <section class="moments reveal living-scene" data-scene="garden" id="moments">
     <div class="moments-head">
       <p class="kicker">— moments</p>
       <h2 class="display">between the <em>brushstrokes</em></h2>
@@ -137,37 +141,37 @@
     </div>
 
     <div class="polaroid-stack">
-      <figure class="polaroid pol-1">
+      <figure class="polaroid pol-1" data-depth=".045">
         <div class="pol-tape pol-tape--tl"></div>
         <div class="pol-photo"><img src="images/thabu-ferns.jpg" width="1050" height="1400" alt="Thabu smiling beneath giant ferns." loading="lazy"/></div>
         <figcaption class="hand">tasmanian ferns, deep green saturday</figcaption>
       </figure>
 
-      <figure class="polaroid pol-2">
+      <figure class="polaroid pol-2" data-depth="-.035">
         <div class="pol-tape pol-tape--tr"></div>
         <div class="pol-photo"><img src="images/thabu-saree.jpg" width="1050" height="1400" alt="Thabu in a cream saree against a brick wall." loading="lazy"/></div>
         <figcaption class="hand">home, in gold thread</figcaption>
       </figure>
 
-      <figure class="polaroid pol-3">
+      <figure class="polaroid pol-3" data-depth=".045">
         <div class="pol-tape pol-tape--tl"></div>
         <div class="pol-photo"><img src="images/thabu-forest.jpg" width="1050" height="1400" alt="Thabu in a sunlit forest path with ferns behind her." loading="lazy"/></div>
         <figcaption class="hand">forests do something to you</figcaption>
       </figure>
 
-      <figure class="polaroid pol-4">
+      <figure class="polaroid pol-4" data-depth="-.035">
         <div class="pol-tape pol-tape--tr"></div>
         <div class="pol-photo"><img src="images/thabu-flower.jpg" width="1050" height="1400" alt="Thabu smiling with a green flower in her hair." loading="lazy"/></div>
         <figcaption class="hand">flower-in-the-hair kind of sunday</figcaption>
       </figure>
 
-      <figure class="polaroid pol-5">
+      <figure class="polaroid pol-5" data-depth=".045">
         <div class="pol-tape pol-tape--tl"></div>
         <div class="pol-photo"><img src="images/painted-hands.jpg" width="640" height="1136" alt="Thabu's open hand covered in green, blue and red paint by the window light." loading="lazy"/></div>
         <figcaption class="hand">and then she started painting again</figcaption>
       </figure>
 
-      <figure class="polaroid pol-6">
+      <figure class="polaroid pol-6" data-depth="-.035">
         <div class="pol-tape pol-tape--tr"></div>
         <div class="pol-photo"><img src="images/hex-windowsill.jpg" width="640" height="853" alt="A finished blue hexagon pour drying on the windowsill next to a succulent." loading="lazy"/></div>
         <figcaption class="hand">fresh hexagon, sunbathing to dry</figcaption>
@@ -180,7 +184,7 @@
   </section>
 
   <!-- NOTES -->
-  <section class="notes reveal" id="notes">
+  <section class="notes reveal living-scene" data-scene="rose" id="notes">
     <p class="kicker">— studio notes</p>
     <h2 class="display">things i love to paint</h2>
 
@@ -215,7 +219,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="hello reveal" id="hello">
+  <section class="hello reveal living-scene" data-scene="night" id="hello">
     <p class="kicker">— say hi</p>
     <h2 class="display">if a piece <em>spoke</em> to you,<br/>i'd love to know.</h2>
     <p class="lede">
